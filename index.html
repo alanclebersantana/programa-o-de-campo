@@ -52,7 +52,7 @@ svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.2;stro
 /* ---------- topo ---------- */
 .top{position:sticky;top:0;z-index:30;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:var(--bg);box-shadow:0 8px 10px -8px var(--bg)}
 .top .row{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto}
-.logo{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--hand);font-weight:700;font-size:26px;flex:none;box-shadow:var(--sh);border:1px solid var(--line)}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--font);font-weight:800;font-size:15px;letter-spacing:-.02em;flex:none;box-shadow:var(--sh);border:1px solid var(--line)}
 :root[data-theme="dark"] .logo,.th-dark .logo{color:#06221A}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .logo{color:#06221A} }
 .th-light .logo{color:#fff}
@@ -190,7 +190,7 @@ textarea.inp{resize:vertical;min-height:44px;font-weight:600;font-size:15px}
 /* ---------- entrada ---------- */
 .authgate{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
 .authgate .box{width:100%;max-width:380px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;box-shadow:var(--sh);margin:auto}
-.authgate .logo{margin:0 auto 10px;width:54px;height:54px;font-size:32px}
+.authgate .logo{margin:0 auto 10px;width:54px;height:54px;font-size:18px}
 .authgate h1{font-size:40px;margin:0 0 4px}
 .authgate .fields{display:grid;grid-template-columns:1fr;gap:10px;text-align:left}
 .authgate .lead{margin:0 0 4px}
@@ -209,40 +209,33 @@ textarea.inp{resize:vertical;min-height:44px;font-weight:600;font-size:15px}
 .acc{font-size:13.5px;color:var(--muted);font-weight:600;margin:0 0 8px}
 .acc b{color:var(--text)}
 
-/* ---------- imagem para o grupo: tabela compacta ---------- */
+/* ---------- imagem para o grupo: cartões por dia, como no site (Opção A) ---------- */
 #stage{position:absolute;left:-30000px;top:0;pointer-events:none}
 .pz,.pz *{font-variant-numeric:normal!important}
-.pz{width:760px;padding:22px 24px 14px;background:var(--surface);color:var(--text);font-family:var(--font)}
-.pz .hd{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
-.pz .logo{width:42px;height:42px;font-size:25px;box-shadow:none}
+.pz{--pbg:#E9EFEB;--band:#0B4A34;--band-t:#FFFFFF;width:760px;padding:24px 22px 16px;background:var(--pbg);color:var(--text);font-family:var(--font)}
+.pz.th-dark{--pbg:#0D1311;--band:#2FD69B;--band-t:#06221A}
+.pz .hd{display:flex;align-items:center;gap:12px;padding:0 2px 16px}
+.pz .logo{width:46px;height:46px;font-size:16px;box-shadow:none}
 .pz .eb{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2)}
-.pz h1{font-size:36px;line-height:.9;margin:2px 0 0}
+.pz h1{font-family:var(--font);font-weight:800;font-size:25px;line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin:3px 0 0}
 .pz .mes{margin-left:auto;text-align:right}
-.pz .mes b{display:block;font-family:var(--hand);font-weight:700;font-size:32px;line-height:.9;color:var(--ink)}
+.pz .mes b{display:block;font-family:var(--font);font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.01em;color:var(--ink)}
 .pz .mes span{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.pz table{width:100%;border-collapse:separate;border-spacing:0;margin-top:6px;font-size:13px;line-height:1.25}
-.pz th{font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px 2px}
-.pz th:first-child{padding-left:12px}
-/* cada data é um bloco próprio, separado por um respiro; entre semanas o respiro é maior */
-.pz td{padding:7px 8px;vertical-align:middle;background:var(--surface2);border-bottom:1px solid var(--line)}
-.pz tbody.dy tr:last-child td,.pz td.dt{border-bottom:none}
-.pz tbody.dy tr:first-child td:first-child{border-radius:10px 0 0 10px}
-.pz tbody.dy tr:first-child td:last-child{border-top-right-radius:10px}
-.pz tbody.dy tr:last-child td:last-child{border-bottom-right-radius:10px}
-.pz tbody.sp td{padding:0;height:8px;background:none;border:none}
-.pz tbody.sp.w td{height:18px}
-.pz td.dt{padding-left:12px}
-.pz td.dt{width:58px;white-space:nowrap;padding-right:4px}
-.pz td.dt b{font-family:var(--hand);font-weight:700;font-size:25px;line-height:.8;color:var(--ink);margin-right:5px}
-.pz td.dt span{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--ink2)}
-.pz td.h{width:50px;font-weight:800;color:var(--acc)}
-.pz td.l{font-weight:700}
-.pz td.l i{display:block;font-size:11.5px;font-weight:800;font-style:normal;color:var(--ink);margin-top:1px}
-.pz td.d{font-weight:600}
-.pz td.d em{font-style:normal;color:var(--amber);font-size:12px}
-.pz td.t{font-weight:800;color:var(--acc);white-space:nowrap}
-.pz td.g{color:var(--muted);font-size:12px;font-weight:600}
-.pz .ft{display:flex;justify-content:space-between;font-size:10px;color:var(--faint);font-weight:700;margin-top:12px}
+.pz .day{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(15,22,19,.06),0 8px 18px -12px rgba(15,22,19,.35);margin-bottom:12px}
+.pz .dh{display:flex;align-items:baseline;gap:10px;padding:9px 16px 10px;background:var(--band);color:var(--band-t);border-radius:15px 15px 0 0}
+.pz .dh .n{font-family:var(--font);font-weight:800;font-size:24px;line-height:1;letter-spacing:-.01em;color:var(--band-t)}
+.pz .dh .wd{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--band-t)}
+.pz .dh .mo{flex:1;font-size:12px;font-weight:600;color:var(--band-t);opacity:.75}
+.pz .dh .c{font-size:11.5px;font-weight:700;color:var(--band-t);opacity:.75}
+.pz .slot{display:grid;grid-template-columns:54px 1fr auto;gap:1px 12px;padding:9px 16px;align-items:center}
+.pz .slot+.slot{border-top:1px solid var(--line)}
+.pz .slot .time{grid-column:1;grid-row:1/3;font-size:15.5px;font-weight:800;color:var(--acc)}
+.pz .slot .pl{grid-column:2;grid-row:1;font-size:14.5px;font-weight:700}
+.pz .slot .dr{grid-column:2;grid-row:2;font-size:12.5px;font-weight:600;color:var(--muted)}
+.pz .slot .dr em{font-style:normal;color:var(--amber)}
+.pz .slot .tg{grid-column:3;grid-row:1/3;font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:8px;background:var(--acc-soft);color:var(--acc);white-space:nowrap}
+.pz .slot .ob{grid-column:2/4;grid-row:3;font-size:12.5px;font-weight:800;color:var(--ink);margin-top:2px}
+.pz .ft{display:flex;justify-content:space-between;font-size:10px;color:var(--faint);font-weight:700;margin-top:6px;padding:0 4px}
 .prev{gap:10px;padding:0;background:var(--line)}
 </style>
 </head>
@@ -250,7 +243,7 @@ textarea.inp{resize:vertical;min-height:44px;font-weight:600;font-size:15px}
 <!-- ---------- entrada ---------- -->
 <section class="authgate" id="gate">
   <div class="box" id="gLogin">
-    <div class="logo">T</div>
+    <div class="logo">SM</div>
     <h1>Programação de Campo</h1>
     <p class="lead">Entre para montar e ver a programação. Tudo fica salvo na nuvem e aparece igual para todos que têm acesso.</p>
     <div class="seg" id="authTabs" style="margin-top:16px"><button type="button" data-t="in" aria-pressed="true">Entrar</button><button type="button" data-t="up" aria-pressed="false">Criar conta</button></div>
@@ -266,9 +259,9 @@ textarea.inp{resize:vertical;min-height:44px;font-weight:600;font-size:15px}
     </div>
     <p class="note" id="authStatus">carregando…</p>
   </div>
-  <div class="box hide" id="gWait"><div class="logo">T</div><p class="lead" id="waitTxt">Entrando…</p></div>
+  <div class="box hide" id="gWait"><div class="logo">SM</div><p class="lead" id="waitTxt">Entrando…</p></div>
   <div class="box hide" id="gSetup">
-    <div class="logo">T</div>
+    <div class="logo">SM</div>
     <h1>Quase lá</h1>
     <p class="lead">Conectado como <b id="sEmail"></b></p>
     <p id="sMsg" class="hide"></p>
@@ -286,7 +279,7 @@ textarea.inp{resize:vertical;min-height:44px;font-weight:600;font-size:15px}
 
 <header class="top">
   <div class="row">
-    <div class="logo">T</div>
+    <div class="logo">SM</div>
     <div class="mswitch">
       <button id="mPrev" aria-label="Mês anterior"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
       <b id="mLabel">—</b>
@@ -911,7 +904,7 @@ let imgFiles=[], imgSeq=0;
 function monthDays(){ const n=dim(VY,VM), r=[]; for(let d=1;d<=n;d++){ const ds=iso(VY,VM,d), it=itemsOn(ds); if(it.length) r.push([ds,it]); } return r; }
 const weekOf=ds=>{ const t=pd(ds); return Math.floor((t.getDate()-1+new Date(t.getFullYear(),t.getMonth(),1).getDay())/7); };
 function splitPages(days,n){ if(n<2||days.length<2) return [days];
-  const w=days.map(([,it])=>it.length+it.filter(x=>x.obs).length*.5), tot=w.reduce((a,b)=>a+b,0); let best=1,bs=1e9,acc=0;
+  const w=days.map(([,it])=>1.2+it.length+it.filter(x=>x.obs).length*.5), tot=w.reduce((a,b)=>a+b,0); let best=1,bs=1e9,acc=0;
   for(let i=1;i<days.length;i++){ acc+=w[i-1]; const sc=Math.abs(acc-tot/2)+(weekOf(days[i][0])!==weekOf(days[i-1][0])?0:2.5); if(sc<bs){ bs=sc; best=i; } }
   return [days.slice(0,best),days.slice(best)]; }
 /* uma página por semana (domingo a sábado); pedaço de semana com menos de 4 dias no começo/fim do mês vai junto com a vizinha */
@@ -924,17 +917,16 @@ function splitWeeks(days){ const n=dim(VY,VM), f=new Date(VY,VM,1).getDay(), spa
     if(sl<=s0||s0>=7){ const L=g.pop(), P=g[g.length-1]; P.days=P.days.concat(L.days); P.b=L.b; } else { const F=g.shift(); g[0].days=F.days.concat(g[0].days); g[0].a=F.a; } }
   return g; }
 function pageHTML(days,pi,pn,ra,rb){
-  const useG=days.some(([,it])=>it.some(x=>arr(x.grp).length)), useT=days.some(([,it])=>it.some(x=>arr(x.terr).length));
   const cg=(S.cfg.cong||'').trim(), ct=(S.cfg.city||'').trim();
   const eb=esc(cg&&ct&&cg.toLowerCase().includes(ct.toLowerCase())?cg:[cg,ct].filter(Boolean).join(' · '))||'Campo';
   const a=ra||pd(days[0][0]).getDate(), b=rb||pd(days[days.length-1][0]).getDate();
-  const ncol=4+(useT?1:0)+(useG?1:0); let rows='', prevW=null;
-  days.forEach(([ds,it])=>{ const t=pd(ds), wk=weekOf(ds);
-    rows+=`<tbody class="sp${prevW!==null&&wk!==prevW?' w':''}"><tr><td colspan="${ncol}"></td></tr></tbody>`; prevW=wk;
-    rows+=`<tbody class="dy">`+it.map((x,j)=>`<tr>${j===0?`<td class="dt" rowspan="${it.length}"><b>${pad(t.getDate())}</b><span>${WDS[t.getDay()]}</span></td>`:''}<td class="h">${esc(x.time)}</td><td class="l">${esc(x.loc||'A definir')}${x.obs?`<i>${esc(x.obs)}</i>`:''}</td><td class="d">${x.dir?esc(x.dir):'<em>a definir</em>'}</td>${useT?`<td class="t">${arr(x.terr).map(Number).sort((p,q)=>p-q).map(pad).join(', ')}</td>`:''}${useG?`<td class="g">${esc(grpTxt(x.grp).replace(/Grupo /gi,'G'))}</td>`:''}</tr>`).join('')+'</tbody>'; });
+  const body=days.map(([ds,it])=>{ const t=pd(ds);
+    const rows=it.map(x=>{ const g=grpTxt(x.grp).replace(/Grupo /gi,'G'), tt=arr(x.terr).map(Number).filter(n=>n>0).sort((p,q)=>p-q).map(pad).join(', ');
+      const dr=[x.dir?esc(x.dir):'<em>Dirigente a definir</em>',g?esc(g):''].filter(Boolean).join(' · ');
+      return `<div class="slot"><span class="time">${esc(x.time||'—')}</span><span class="pl">${esc(x.loc||'Local a definir')}</span><span class="dr">${dr}</span>${tt?`<span class="tg">Terr. ${tt}</span>`:''}${x.obs?`<span class="ob">${esc(x.obs)}</span>`:''}</div>`; }).join('');
+    return `<div class="day"><div class="dh"><span class="n">${pad(t.getDate())}</span><span class="wd">${WD[t.getDay()].toUpperCase()}</span><span class="mo">${pad(t.getDate())}/${pad(t.getMonth()+1)}</span><span class="c">${it.length>1?it.length+' saídas':'1 saída'}</span></div>${rows}</div>`; }).join('');
   const n_=new Date();
-  return `<div class="pz th-${P.img.th}"><div class="hd"><div class="logo">T</div><div><div class="eb">${eb}</div><h1>Programação de Campo</h1></div><div class="mes"><b>${cap(MES[VM])} ${VY}</b>${pn>1?`<span>dias ${pad(a)} a ${pad(b)} · ${pi+1}/${pn}</span>`:''}</div></div>
-  <table><thead><tr><th>Dia</th><th>Hora</th><th>Local</th><th>Dirigente</th>${useT?'<th>Terr.</th>':''}${useG?'<th>Grupos</th>':''}</tr></thead>${rows}</table>
+  return `<div class="pz th-${P.img.th}"><div class="hd"><div class="logo">SM</div><div><div class="eb">${eb}</div><h1>Programação de Campo</h1></div><div class="mes"><b>${cap(MES[VM])} ${VY}</b>${pn>1?`<span>dias ${pad(a)} a ${pad(b)} · ${pi+1}/${pn}</span>`:''}</div></div>${body}
   <div class="ft"><span>${pn>1?`Página ${pi+1} de ${pn}`:''}</span><span>Atualizado em ${pad(n_.getDate())}/${pad(n_.getMonth()+1)}/${n_.getFullYear()}</span></div></div>`; }
 function needH2C(){ if(window.html2canvas) return Promise.resolve(); return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload=()=>res(); s.onerror=()=>rej(new Error('net')); document.head.appendChild(s); }); }
 async function buildImg(){
